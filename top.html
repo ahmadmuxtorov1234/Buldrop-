@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block c %}
+<h2>🏆 Eng yaxshi yutuqlar</h2>
+<div class="card">{% for r in best %}<div class="rank"><span class="n">{{ loop.index }}</span><span>ID {{ r['id'] }} · {{ r['email'][:2] }}***</span><span class="v">{{ r['best'] }}</span></div>{% else %}<p class="mut">Hali yutuq yo'q. Birinchi bo'ling!</p>{% endfor %}</div>
+<h2>💰 Eng boylar</h2>
+<div class="card">{% for r in rich %}<div class="rank"><span class="n">{{ loop.index }}</span><span>ID {{ r['id'] }} · {{ r['email'][:2] }}***</span><span class="v">{{ r['coins'] }}</span></div>{% endfor %}</div>
+{% endblock %}

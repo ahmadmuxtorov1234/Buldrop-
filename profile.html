@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block c %}
+<div class="card" style="text-align:center"><div class="avatar">😎</div><h2 style="margin:0">{{ me['email'] }}</h2><p class="mut">ID {{ me['id'] }}</p>
+<p>{{ level }}-daraja · {{ xp }}/200 XP</p><div class="bar"><i style="width:{{ xp/2 }}%"></i></div></div>
+<div class="grid"><div class="card"><div class="stat">{{ me['opened'] }}</div>ochilgan keyslar</div><div class="card"><div class="stat">{{ me['played'] }}</div>o'ynalgan o'yinlar</div><div class="card"><div class="stat">{{ me['best'] }}</div>eng yaxshi yutuq</div></div>
+<div class="card tw" style="margin-top:14px"><h3>So'nggi harakatlar</h3><table>{% for h in hist %}<tr><td>{{ h['t'] }}</td><td>{{ h['x'] }}</td></tr>{% else %}<tr><td>Hali harakat yo'q</td></tr>{% endfor %}</table></div>
+<div class="row" style="margin-top:14px"><a class="btn" href="/help">🎧 Yordam</a>{% if me['admin'] %}<a class="btn p" href="/admin">Admin panel</a>{% endif %}
+<form method="post" action="/logout"><input type="hidden" name="t" value="{{ token }}"><button>Chiqish</button></form></div>{% endblock %}

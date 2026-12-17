@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block c %}<h1>Vazifalar</h1>{% include "admin_nav.html" %}
+<div class="card"><h2>Vazifa qo'shish</h2><form method="post"><input type="hidden" name="t" value="{{ token }}"><input name="text" placeholder="Vazifa matni" required><button class="p">Qo'shish</button></form></div>
+<div class="card"><h2>Tekshiruv kutmoqda</h2>{% for p in pend %}<div class="row" style="margin-bottom:8px"><span>ID {{ p['uid'] }}: {{ p['text'] }}</span>
+<form method="post" action="/admin/subs/{{ p['id'] }}/y"><input type="hidden" name="t" value="{{ token }}"><button class="p">Tasdiqlash +50</button></form>
+<form method="post" action="/admin/subs/{{ p['id'] }}/n"><input type="hidden" name="t" value="{{ token }}"><button class="d">Rad etish</button></form></div>{% else %}<p class="mut">Yo'q</p>{% endfor %}</div>
+<div class="card"><h2>Barcha vazifalar</h2>{% for r in rows %}<div class="row" style="margin-bottom:8px"><span>{{ r['text'] }}</span>
+<form method="post" action="/admin/tasks/del/{{ r['id'] }}"><input type="hidden" name="t" value="{{ token }}"><button class="d">O'chirish</button></form></div>{% endfor %}</div>{% endblock %}

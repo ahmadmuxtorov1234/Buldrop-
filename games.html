@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block c %}
+<div class="hero"><h1>O'yinlar</h1><p>Faqat virtual bulcoin. Natijani tasodifiy generator beradi.</p></div>
+<div class="grid">
+<div class="card"><h2>🪙 Tanga</h2><p class="mut">Yutsangiz 2 baravar (50%)</p>
+<form method="post" action="/play/coin"><input type="hidden" name="t" value="{{ token }}">Tikish<input name="bet" type="number" min="10" value="50">
+<div class="row"><button class="p" name="ch" value="gerb">Gerb</button><button class="s" name="ch" value="raqam">Raqam</button></div></form></div>
+<div class="card"><h2>🎲 Kubik</h2><p class="mut">Son to'g'ri kelsa 5 baravar (1/6)</p>
+<form method="post" action="/play/dice"><input type="hidden" name="t" value="{{ token }}">Tikish<input name="bet" type="number" min="10" value="50">
+Son<select name="ch">{% for i in range(1,7) %}<option>{{ i }}</option>{% endfor %}</select><button class="p">Tashlash</button></form></div>
+<div class="card"><h2>📈 Katta yoki kichik</h2><p class="mut">1 dan 100 gacha son, 2 baravar (49%)</p>
+<form method="post" action="/play/hilo"><input type="hidden" name="t" value="{{ token }}">Tikish<input name="bet" type="number" min="10" value="50">
+<div class="row"><button class="p" name="ch" value="hi">Katta (&gt;50)</button><button class="s" name="ch" value="lo">Kichik (&lt;50)</button></div></form></div>
+<div class="card"><h2>🚀 Upgrade</h2><p class="mut">Ko'paytirgich tanlang: x2 (50%), x3 (33%), x5 (20%), x10 (10%)</p>
+<form method="post" action="/play/upgrade"><input type="hidden" name="t" value="{{ token }}">Tikish<input name="bet" type="number" min="10" value="50">
+<select name="ch"><option value="2">x2</option><option value="3">x3</option><option value="5">x5</option><option value="10">x10</option></select><button class="p">Upgrade</button></form></div>
+<div class="card"><h2>📊 Crash</h2><p class="mut">Chiqarish koeffitsientini tanlang. Crash undan oshsa yutasiz (ehtimol 1/koeffitsient)</p>
+<form method="post" action="/play/crash"><input type="hidden" name="t" value="{{ token }}">Tikish<input name="bet" type="number" min="10" value="50">
+Koeffitsient (1.1 dan 50 gacha)<input name="ch" type="number" step="0.1" min="1.1" max="50" value="2"><button class="p">Boshlash</button></form></div>
+</div>{% endblock %}

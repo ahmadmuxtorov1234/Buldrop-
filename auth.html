@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block c %}
+<div class="card auth">
+{% if mode=='register' %}
+<h2>Ro'yxatdan o'tish</h2><p class="mut">Ro'yxatdan o'tsangiz 500 bulcoin sovg'a qilinadi.</p>
+<form method="post"><input type="hidden" name="t" value="{{ token }}">
+Email<input name="email" type="email" required autocomplete="email">
+Parol<input name="pw" type="password" required minlength="6" autocomplete="new-password">
+Parolni takrorlang<input name="pw2" type="password" required>
+<label class="check"><input type="checkbox" name="ok"><span>Qoidalarga roziman: bulcoin virtual va pulga almashtirilmaydi, men 18 yoshdan oshganman, bitta odam bitta hisob ochadi.</span></label><br>
+<button class="p" style="width:100%">Ro'yxatdan o'tish</button></form>
+<p class="mut">Hisobingiz bormi? <a href="/login">Kirish</a></p>
+{% else %}
+<h2>Kirish</h2>
+<form method="post"><input type="hidden" name="t" value="{{ token }}">
+Email<input name="email" type="email" required>Parol<input name="pw" type="password" required>
+<button class="p" style="width:100%">Kirish</button></form>
+<p class="mut">Hisob yo'qmi? <a href="/register">Ro'yxatdan o'tish</a></p>
+{% endif %}</div>{% endblock %}

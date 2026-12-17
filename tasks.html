@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block c %}
+<h2>Vazifalar</h2><p class="mut">Vazifani bajarib "Bajardim" ni bosing. Admin tekshirgach 50 bulcoin beriladi.</p>
+{% for r in rows %}<div class="card row" style="justify-content:space-between"><span>{{ r['text'] }}</span>
+{% if r['st']=='y' %}<span style="color:var(--ok)">Bajarilgan +50</span>{% elif r['st']=='p' %}<span class="mut">Tekshirilmoqda...</span>
+{% else %}<form method="post" action="/tasks/done/{{ r['id'] }}"><input type="hidden" name="t" value="{{ token }}"><button class="p">Bajardim</button></form>{% endif %}</div>
+{% else %}<p class="mut">Hozircha vazifa yo'q.</p>{% endfor %}{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block c %}<h1>ID {{ u['id'] }}: {{ u['email'] }}</h1>{% include "admin_nav.html" %}
+<div class="card"><p>Balans: <span class="stat">{{ u['coins'] }}</span> Holat: <b>{{ 'bloklangan' if u['blocked'] else 'faol' }}</b> Ro'yxatdan: {{ u['created'] }}</p>
+<div class="row"><form class="row" method="post" action="/admin/user/{{ u['id'] }}/give"><input type="hidden" name="t" value="{{ token }}"><input name="n" type="number" placeholder="Bulcoin (minus ham mumkin)" style="width:220px;margin:0"><button class="s">Bulcoin berish</button></form>
+<form method="post" action="/admin/user/{{ u['id'] }}/block"><input type="hidden" name="t" value="{{ token }}"><button class="d">{{ "Blokdan chiqarish" if u['blocked'] else "Bloklash" }}</button></form></div></div>
+<div class="card tw"><h2>Tarix: keyslar, o'yinlar, promokodlar</h2><table>{% for h in hist %}<tr><td>{{ h['t'] }}</td><td>{{ h['x'] }}</td></tr>{% else %}<tr><td>Bo'sh</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block c %}
+<div class="hero"><h1>Keys oching, bulcoin yuting</h1><p>Natija adolatli tasodifiy generator bilan aniqlanadi. Ehtimollar ochiq ko'rsatilgan.</p></div>
+<div class="grid">
+{% for n,c in CASES %}<div class="card case"><div class="ic">{{ ['📦','🎁','👑'][loop.index0] }}</div><h2>{{ n }}</h2><div class="price">{{ c }} bulcoin</div>
+<p class="mut">{% for o,m in PRIZES %}{{ (m*c)|round|int }} ({{ (o*100)|int }}%){{ ', ' if not loop.last }}{% endfor %}</p>
+<form method="post" action="/open/{{ loop.index0 }}"><input type="hidden" name="t" value="{{ token }}"><button class="p">Ochish</button></form></div>{% endfor %}
+</div>{% endblock %}

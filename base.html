@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoinDrop</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header class="top"><a class="logo" href="/">Coin<b>Drop</b></a>
+{% if me %}
+<div class="bal" style="margin-left:auto"><span class="coinb">🪙 {{ '∞' if me['admin'] else me['coins'] }}</span><a class="plus" href="/promo" aria-label="Promokod">+</a></div>
+</header>
+<nav class="tabs">
+<a href="/" class="{{ 'on' if request.path=='/' }}"><b>📦</b>Keyslar</a>
+<a href="/games" class="{{ 'on' if request.path=='/games' }}"><b>🎮</b>O'yinlar</a>
+<a href="/top" class="{{ 'on' if request.path=='/top' }}"><b>🏆</b>Top</a>
+<a href="/bonus" class="{{ 'on' if request.path in ('/bonus','/tasks','/promo') }}"><b>🎁</b>Bonuslar</a>
+<a href="/profile" class="{{ 'on' if request.path in ('/profile','/help') or request.path.startswith('/admin') }}"><b>👤</b>Profil</a>
+</nav>
+{% endif %}
+<main>
+{% with m=get_flashed_messages(with_categories=true) %}{% for c,t in m %}<div class="flash {{ c }}">{{ t }}</div>{% endfor %}{% endwith %}
+{% block c %}{% endblock %}
+</main>
+<footer>CoinDrop demo. Bulcoin virtual va pulga almashtirilmaydi. 18+</footer>
+</body></html>

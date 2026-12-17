@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block c %}<h1>Admin panel</h1>{% include "admin_nav.html" %}
+<div class="grid"><div class="card"><div class="stat">{{ s.n }}</div>foydalanuvchi</div><div class="card"><div class="stat">{{ s.coins }}</div>jami bulcoin</div><div class="card"><div class="stat">{{ s.blocked }}</div>bloklangan</div><div class="card"><div class="stat">{{ s.pend }}</div>tekshiruvda</div></div>
+<div class="card" style="margin-top:14px"><form class="row" method="get" action="/admin/user"><input name="id" type="number" placeholder="ID bo'yicha qidirish" style="max-width:240px;margin:0"><button class="p">Ochish</button></form></div>
+<div class="card tw"><table><tr><th>ID</th><th>Email</th><th>Balans</th><th>Holat</th><th>Sana</th><th></th></tr>
+{% for u in users %}<tr><td>{{ u['id'] }}</td><td>{{ u['email'] }}</td><td>{{ u['coins'] }}</td><td>{{ 'blok' if u['blocked'] else 'faol' }}</td><td>{{ u['created'] }}</td><td><a href="/admin/user/{{ u['id'] }}">Ko'rish</a></td></tr>
+{% else %}<tr><td>Hali foydalanuvchi yo'q</td></tr>{% endfor %}</table></div>{% endblock %}
