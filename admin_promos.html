@@ -1,7 +1,0 @@
-{% extends "base.html" %}{% block c %}<h1>Promokodlar</h1>{% include "admin_nav.html" %}
-<div class="card"><h2>Yangi kod</h2><form method="post"><input type="hidden" name="t" value="{{ token }}">
-<div class="grid"><input name="code" placeholder="Kod (bo'sh qolsa tasodifiy)"><input name="coins" type="number" placeholder="Bulcoin miqdori" required><input name="mx" type="number" value="100" placeholder="Necha marta"></div>
-<label class="check"><input type="checkbox" name="partner"><span>Hamkor kodi</span></label><br><button class="p">Yaratish</button></form></div>
-<div class="card tw"><table><tr><th>Kod</th><th>Bulcoin</th><th>Tur</th><th>Ishlatildi</th><th></th></tr>
-{% for r in rows %}<tr><td><b>{{ r['code'] }}</b></td><td>{{ r['coins'] }}</td><td>{{ 'hamkor' if r['partner'] else 'oddiy' }}</td><td>{{ r['uses'] }}/{{ r['mx'] }}</td>
-<td><form method="post" action="/admin/promos/del/{{ r['code'] }}"><input type="hidden" name="t" value="{{ token }}"><button class="d">O'chirish</button></form></td></tr>{% endfor %}</table></div>{% endblock %}
