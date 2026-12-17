@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block c %}
+<div class="card auth"><h2>Promokod</h2><p class="mut">Promokod yoki hamkor kodini kiriting. Bulcoin yoki bepul keys beriladi. Har soatda faqat 1 ta kod kiritiladi.</p>{% if wait %}<p class="flash err">Keyingi kod: ~{{ wait }} daqiqadan keyin</p>{% endif %}
+<form method="post"><input type="hidden" name="t" value="{{ token }}"><input name="code" placeholder="Kod" required><button class="p" style="width:100%">Qo'llash</button></form></div>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block c %}<h1>Promokodlar</h1>{% include "admin_nav.html" %}
+<div class="card"><h2>Keys uchun promokod</h2><p class="mut">Istalgan keysni tanlang. Kod bepul keys ochadi, har bir kodni bir hisob faqat bir marta ishlatadi.</p>
+<form method="post" action="/admin/promos/case"><input type="hidden" name="t" value="{{ token }}">
+<div class="grid"><label>Qaysi keys<select name="case_i">{% for n,c in CASES %}<option value="{{ loop.index0 }}">{{ n }} ({{ c }} bulcoin)</option>{% endfor %}</select></label>
+<label>Nechta kishi ishlata oladi<input name="mx" type="number" min="1" value="10"></label>
+<label>Nechta kod yaratilsin (1-50)<input name="count" type="number" min="1" max="50" value="1"></label>
+<label>O'z kodingiz (ixtiyoriy, faqat 1 ta kod uchun)<input name="code" placeholder="Bo'sh qolsa tasodifiy"></label></div>
+<button class="p">Keys promokodi yaratish</button></form></div>
+<div class="card"><h2>Bulcoin promokodi</h2><form method="post"><input type="hidden" name="t" value="{{ token }}">
+<div class="grid"><input name="code" placeholder="Kod (bo'sh qolsa tasodifiy)"><select name="kind"><option value="coin">Bulcoin beradi</option><option value="case">Bepul keys ochadi</option></select><input name="coins" type="number" placeholder="Bulcoin (faqat bulcoin turi uchun)"><select name="case_i">{% for n,c in CASES %}<option value="{{ loop.index0 }}">{{ n }}</option>{% endfor %}</select><input name="mx" type="number" value="100" placeholder="Necha marta"></div>
+<label class="check"><input type="checkbox" name="partner"><span>Hamkor kodi</span></label><br><button class="p">Yaratish</button></form></div>
+<div class="card tw"><table><tr><th>Kod</th><th>Mukofot</th><th>Tur</th><th>Ishlatildi</th><th></th></tr>
+{% for r in rows %}<tr><td><b>{{ r['code'] }}</b></td><td>{{ CASES[r['case_i']][0] + ' (bepul)' if r['kind']=='case' else r['coins'] }}</td><td>{{ 'hamkor' if r['partner'] else 'oddiy' }}</td><td>{{ r['uses'] }}/{{ r['mx'] }}</td>
+<td><form method="post" action="/admin/promos/del/{{ r['code'] }}"><input type="hidden" name="t" value="{{ token }}"><button class="d">O'chirish</button></form></td></tr>{% endfor %}</table></div>{% endblock %}
